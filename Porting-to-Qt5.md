@@ -17,7 +17,10 @@ Many of those UI files model QWidgets, which will be embedded into a KDialog at 
 I plan on converting those QWidgets into QDialogs, thus merging the dialog window into the UI file. This removes KDialog instances, which are otherwise API incompatible with QDialog.
 As a side effect, the object structure is somewhat flattened: To access a content widget (a button or line edit), one currently has to access it through a "widget" object: dialog_instance->widget->content_widget. This will mostly get flattened to: dialog_instance->content_widget.
 
-I have already done some of those conversions (in the qt4_ui_cleanup git branch), and the amount of work needed is reasonable.
+### Current progress
+All dialogs are done and refactored into a new Python package. Some GUI widgets used in the main window are done.
+
+Working branch: https://github.com/luziferius/autokey/tree/qt4_ui_cleanup
 
 Completely remove PyKDE4 dependency
 -----------------------------------
