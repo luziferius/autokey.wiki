@@ -1,5 +1,5 @@
 # Current state
-Currently, the interface lies in `interface.py`. There are the `XRecordInterface` and `AtSpiInterface` classes, both being small classes subclassing the large `XInterfaceBase`. The classes contain about 1000 lines of code, and the one in use manages keyboard input, keyboard output, hotkey management and clipboard management.
+Currently, the interface lives in [`interface.py`](https://github.com/luziferius/autokey/blob/master/lib/autokey/interface.py). There are the `XRecordInterface` and `AtSpiInterface` classes, both being small classes subclassing the large `XInterfaceBase`. The classes contain about 1000 lines of code, and the one class in use manages keyboard input, keyboard output, hotkey management and clipboard management.
 This approach ties autokey to X11.
 # Goal
 I plan on replacing this with a single `Interface` class that uses the [Strategy pattern](https://en.wikipedia.org/wiki/Strategy_pattern) to select the appropriate runtime behaviour based on user preferences and available system interfaces. Decouple the internals from X11 and encapsulate the current X11 interface implementation in replaceable classes.
