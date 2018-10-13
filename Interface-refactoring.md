@@ -15,12 +15,15 @@ Those kinds are:
 - [ ] - Clipboard management (reading and writing to the clipboard). I already factored the GUI toolkit abstraction part out, which should be mostly re-usable.
 - [ ] - Keyboard input (reading keystrokes)
 - [ ] - Keyboard output (programmatically sending keystrokes)
+- [ ] - Mouse input (reading position, reacting on clicks)
+- [ ] - Mouse output (moving/warping the cursor, emitting mouse clicks)
+- [ ] - Reading some other system state, like the active window / application
 
 ### Include description fields for GUI display purposes
-Include `name`, `tooltip`, `whats_this` fields. These are to be implemented by concrete implementations and should contain a user friendly description of how the implementation does what it is supposed to do.
+Include `name`, `tooltip`, `whats_this` fields to the abstract interface. These are to be implemented by concrete implementations and should contain a user friendly description of how the implementation does what it is supposed to do. The GUI can then just iterate over all results and populate itself directly from the provided meta-data.
 
 ### Include a boolean returning `is_usable` method
-This method tries to determine if it is usable with the current system configuration. E.g. the X11 interface should return False, thus indicating that it can’t be used, if autokey runs on Wayland. It can be used to 'grey-out' or hide unusable interfaces in the GUI.
+Each interface implementation has this method. It tries to determine if the interface class is usable with the current system configuration. E.g. the X11 interface should return False, thus indicating that it can’t be used, if autokey runs on Wayland. It can be used to 'grey-out' or hide unusable interfaces in the GUI.
 
 ## 2. Write a new Interface class
 Extend the stub `Interface` by adding interface fields for each access kind, that allow setting a concrete behaviour.
@@ -32,5 +35,4 @@ Then delete the old classes.
 
 ## 4. GUI work
 Add options to the settings windows that allow the user to mix and match their preferred interfaces.
-
 
